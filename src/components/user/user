@@ -1,0 +1,400 @@
+import React, { useState } from "react";
+import {
+  Alert,
+  Box,
+  Button,
+  Checkbox,
+  CircularProgress,
+  Container,
+  Divider,
+  FormControlLabel,
+  IconButton,
+  InputAdornment,
+  Link,
+  Paper,
+  Slide,
+  Snackbar,
+  Stack,
+  TextField,
+  Typography,
+  useTheme,
+  alpha,
+} from "@mui/material";
+
+import {
+  Visibility,
+  VisibilityOff,
+  Google,
+  Facebook,
+} from "@mui/icons-material";
+
+const Login = () => {
+  const theme = useTheme();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+
+  const [open, setOpen] = useState(false);
+
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    remember: false,
+  });
+
+  const [errors, setErrors] = useState({});
+
+  // Handle Inputs
+  const handleChange = (e) => {
+    const { name, value, checked, type } = e.target;
+
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  };
+
+  // Validation
+  const validate = () => {
+    let temp = {};
+
+    if (!formData.email) {
+      temp.email = "Email is required";
+    } else if (
+      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
+    ) {
+      temp.email = "Invalid email address";
+    }
+
+    if (!formData.password) {
+      temp.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      temp.password = "Password must be at least 6 characters";
+    }
+
+    setErrors(temp);
+
+    return Object.keys(temp).length === 0;
+  };
+
+  // Login Submit
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!validate()) return;
+
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+
+      setSuccessMessage("Login Successfully 🎉");
+
+      setOpen(true);
+
+      console.log("User Data:", formData);
+    }, 2000);
+  };
+
+  // Google Login
+  const handleGoogleLogin = () => {
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+
+      setSuccessMessage("Google Login Successfully 🚀");
+
+      setOpen(true);
+
+      console.log("Login with Google");
+    }, 1500);
+  };
+
+  // Facebook Login
+  const handleFacebookLogin = () => {
+    setLoading(true);
+
+    setTimeout(() => {
+      setLoading(false);
+
+      setSuccessMessage("Facebook Login Successfully 🚀");
+
+      setOpen(true);
+
+      console.log("Login with Facebook");
+    }, 1500);
+  };
+
+  return (
+    <Container
+      maxWidth="sm"
+      sx={{
+        pt: { xs: 0, sm: 6 },
+        pb: 5,
+      }}
+    >
+      <Box
+        sx={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            width: "100%",
+            p: { xs: 3, md: 5 },
+            borderRadius: "30px",
+            border: `1px solid ${alpha(theme.palette.text.primary, 0.08)}`,
+            bgcolor: theme.palette.background.paper,
+            backdropFilter: "blur(10px)",
+            boxShadow: `0 10px 40px ${alpha(theme.palette.common.black, 0.08)}`,
+          }}
+        >
+          {/* Header */}
+          <Stack spacing={1} textAlign="center" mb={4}>
+            <Typography
+              variant="h4"
+              fontWeight="bold"
+              sx={{
+                fontSize: {
+                  xs: "2rem",
+                  md: "2.5rem",
+                },
+                color: theme.palette.text.primary,
+              }}
+            >
+              Welcome Back
+            </Typography>
+
+            <Typography color="text.secondary">
+              Login to continue shopping
+            </Typography>
+          </Stack>
+
+          {/* Form */}
+          <Box component="form" onSubmit={handleSubmit}>
+            <Stack spacing={3}>
+              {/* Email */}
+              <TextField
+                fullWidth
+                label="Email Address"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                error={!!errors.email}
+                helperText={errors.email}
+              />
+
+              {/* Password */}
+              <TextField
+                fullWidth
+                label="Password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                type={showPassword ? "text" : "password"}
+                error={!!errors.password}
+                helperText={errors.password}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+
+              {/* Remember */}
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                flexWrap="wrap"
+              >
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={formData.remember}
+                      onChange={handleChange}
+                      name="remember"
+                    />
+                  }
+                  label="Remember me"
+                />
+
+                <Link
+                  href="#"
+                  underline="none"
+                  sx={{
+                    fontWeight: 600,
+                    color: theme.palette.primary.main,
+                    transition: "0.3s",
+
+                    "&:hover": {
+                      opacity: 0.7,
+                    },
+                  }}
+                >
+                  Forgot Password?
+                </Link>
+              </Stack>
+
+              {/* Login Button */}
+              <Button
+                fullWidth
+                type="submit"
+                variant="contained"
+                size="large"
+                disabled={loading}
+                sx={{
+                  py: 1.7,
+                  borderRadius: "16px",
+                  fontWeight: "bold",
+                  fontSize: "1rem",
+                  textTransform: "none",
+
+                  bgcolor: theme.palette.mode === "dark" ? "#fff" : "#000",
+
+                  color: theme.palette.mode === "dark" ? "#000" : "#fff",
+
+                  "&:hover": {
+                    bgcolor: theme.palette.mode === "dark" ? "#e5e5e5" : "#111",
+                  },
+                }}
+              >
+                {loading ? (
+                  <CircularProgress size={24} color="inherit" />
+                ) : (
+                  "Sign In"
+                )}
+              </Button>
+
+              {/* Divider */}
+              <Stack direction="row" alignItems="center" spacing={2}>
+                <Divider sx={{ flex: 1 }} />
+
+                <Typography color="text.secondary">OR</Typography>
+
+                <Divider sx={{ flex: 1 }} />
+              </Stack>
+
+              {/* Social Login */}
+              <Stack spacing={2}>
+                {/* Google */}
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<Google />}
+                  onClick={handleGoogleLogin}
+                  disabled={loading}
+                  sx={{
+                    py: 1.4,
+                    borderRadius: "16px",
+                    textTransform: "none",
+                    fontWeight: 600,
+                    borderColor: alpha(theme.palette.text.primary, 0.15),
+                    color: theme.palette.text.primary,
+
+                    "&:hover": {
+                      borderColor: theme.palette.primary.main,
+                      bgcolor: alpha(theme.palette.primary.main, 0.04),
+                    },
+                  }}
+                >
+                  {loading ? (
+                    <CircularProgress size={22} color="inherit" />
+                  ) : (
+                    "Continue with Google"
+                  )}
+                </Button>
+
+                {/* Facebook */}
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  startIcon={<Facebook />}
+                  onClick={handleFacebookLogin}
+                  disabled={loading}
+                  sx={{
+                    py: 1.4,
+                    borderRadius: "16px",
+                    textTransform: "none",
+                    fontWeight: 600,
+                    borderColor: alpha(theme.palette.text.primary, 0.15),
+                    color: theme.palette.text.primary,
+
+                    "&:hover": {
+                      borderColor: theme.palette.primary.main,
+                      bgcolor: alpha(theme.palette.primary.main, 0.04),
+                    },
+                  }}
+                >
+                  {loading ? (
+                    <CircularProgress size={22} color="inherit" />
+                  ) : (
+                    "Continue with Facebook"
+                  )}
+                </Button>
+              </Stack>
+
+              {/* Footer */}
+              <Typography textAlign="center" color="text.secondary" mt={1}>
+                Don’t have an account?{" "}
+                <Link
+                  href="#"
+                  underline="none"
+                  sx={{
+                    fontWeight: "bold",
+                    color: theme.palette.primary.main,
+
+                    "&:hover": {
+                      opacity: 0.7,
+                    },
+                  }}
+                >
+                  Sign Up
+                </Link>
+              </Typography>
+            </Stack>
+          </Box>
+        </Paper>
+      </Box>
+
+      {/* Success Snackbar */}
+      <Snackbar
+        open={open}
+        autoHideDuration={3000}
+        onClose={() => setOpen(false)}
+        TransitionComponent={Slide}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "center",
+        }}
+      >
+        <Alert
+          severity="success"
+          variant="filled"
+          sx={{
+            borderRadius: "12px",
+          }}
+        >
+          {successMessage}
+        </Alert>
+      </Snackbar>
+    </Container>
+  );
+};
+
+export default Login;
